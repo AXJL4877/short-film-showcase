@@ -1,5 +1,13 @@
 const films=[
  [
+  "snow",
+  "白噪声",
+  26,
+  "表情与细节",
+  1.7778,
+  "HappyWan"
+ ],
+ [
   "vesper",
   "鸣昼",
   26,
@@ -176,5 +184,5 @@ const films=[
   "表情与细节"
  ]
 ];
-const premiereCount=7;
-const series=[];
+const premiereCount=8;
+const series=["snow"];
