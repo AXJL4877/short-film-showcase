@@ -48,7 +48,7 @@ function loadRoute(){
  openFilm(queue.findIndex(f=>f[0]===slug),false)
 }
 window.addEventListener('popstate',loadRoute);
-$('#feature').onclick=$('#art').onclick=()=>{if(!queue.some(f=>f[0]==='lamp'))render(cats[0]);openFilm(queue.findIndex(f=>f[0]==='lamp'))};
+$('#feature').onclick=$('#art').onclick=()=>{if(!queue.some(f=>f[0]==='brass'))render(cats[0]);openFilm(queue.findIndex(f=>f[0]==='brass'))};
 $('#playAll').onclick=()=>{$('#auto').checked=true;openFilm(0)};
 $('#prev').onclick=()=>openFilm(idx-1);
 $('#next').onclick=()=>openFilm(idx+1);
