@@ -75,6 +75,7 @@ input{accent-color:var(--hot)}
 .scope{grid-column:span 4}
 .poster{aspect-ratio:auto;height:clamp(180px,22vw,335px)}
 .scope .poster{height:clamp(180px,22vw,335px)}
+.story{display:block;margin-top:6px;font-size:13px;line-height:1.6;color:#d7d4cf;text-wrap:pretty}
 .tile small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 @media(max-width:1080px){.grid{grid-template-columns:repeat(8,minmax(0,1fr))}.poster,.scope .poster{height:30vw}}
 @media(max-width:680px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:65vw}.scope .poster{height:auto;aspect-ratio:16/9}.controls small{font-size:11px}.tile small{font-size:11px}}

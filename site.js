@@ -10,6 +10,7 @@ function render(tag){
  grid.replaceChildren(...queue.map(([slug,title,secs,category,ratio,credit],i)=>{
   const b=document.createElement('button');b.className='tile';if(ratio>1)b.classList.add('scope');if(films.slice(0,premiereCount).some(f=>f[0]===slug))b.classList.add('premiere');
   b.innerHTML='<div class="poster"><img loading="lazy" alt="" width="630" height="1120" src="media/'+slug+'.webp"><svg><use href="#play"/></svg><span>'+fmt(Math.floor(secs/60))+':'+fmt(secs%60)+'</span></div><strong>'+title+'</strong><small>'+[category,credit].filter(Boolean).join(' · ')+'</small>';
+  if(notes[slug]){const line=document.createElement('span');line.className='story';line.textContent=notes[slug][1];b.append(line);b.querySelector('small').textContent=notes[slug][0]+' · '+credit}
   b.onclick=()=>openFilm(i);return b
  }))
 }

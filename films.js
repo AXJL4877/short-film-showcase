@@ -1,5 +1,13 @@
 const films=[
  [
+  "spill",
+  "开闸",
+  24,
+  "精准运镜",
+  1.7778,
+  "HappyWan"
+ ],
+ [
   "snow",
   "白噪声",
   26,
@@ -184,5 +192,6 @@ const films=[
   "表情与细节"
  ]
 ];
-const premiereCount=8;
-const series=["snow"];
+const premiereCount=9;
+const notes={"snow": ["冷战黑色电影", "她敲了敲玻璃。雪地里，另一座电话亭空无一人。"], "spill": ["工业建筑摄影", "水坝在暮色中奏起低音。"]};
+const series=["snow", "spill"];
