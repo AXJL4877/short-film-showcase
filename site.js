@@ -5,6 +5,7 @@ const cats=['全部','本期新作','镜头实验','风格短片','横屏','竖�
 const fmt=n=>String(n).padStart(2,'0');
 function render(tag){
  queue=tag==='镜头实验'?motion.map(key=>films.find(f=>f[0]===key)):tag==='风格短片'?films.filter(f=>series.includes(f[0])):tag===cats[1]?films.slice(0,premiereCount):films.filter(f=>tag===cats[0]||f[3]===tag||(tag==='横屏'&&f[4]>1)||(tag==='竖屏'&&!(f[4]>1)));
+ $('#playAll').disabled=!queue.length;
  $('#count').textContent=fmt(queue.length);
  [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',String(tag===b.textContent)));
  grid.replaceChildren(...queue.map(([slug,title,secs,category,ratio,credit],i)=>{
@@ -17,6 +18,7 @@ function render(tag){
 for(const tag of cats){const b=document.createElement('button');b.textContent=tag;b.onclick=()=>{render(tag);history.replaceState(null,'',rootURL+(tag===cats[1]?'#new':tag==='镜头实验'?'#motion':tag==='风格短片'?'#series':tag==='横屏'?'#wide':tag==='竖屏'?'#tall':''))};tabs.append(b)}
 render(location.hash==='#new'?cats[1]:cats[0]);
 function openFilm(i,route=true){
+ if(!queue.length)return;
  idx=(i+queue.length)%queue.length;
  const [slug,title,secs,category]=queue[idx];
  const ratio=queue[idx][4]||.5625;$('#theater').style.setProperty('--ar',ratio);$('#theater').classList.toggle('wide',ratio>1);
