@@ -1,5 +1,13 @@
 const films=[
  [
+  "sprout",
+  "地下春天",
+  24,
+  "精准运镜",
+  0.5625,
+  "HappyWan"
+ ],
+ [
   "brass",
   "失重乐团",
   27,
@@ -200,6 +208,6 @@ const films=[
   "表情与细节"
  ]
 ];
-const premiereCount=10;
-const notes={"snow": ["冷战黑色电影", "她敲了敲玻璃。雪地里，另一座电话亭空无一人。"], "spill": ["工业建筑摄影", "水坝在暮色中奏起低音。"], "brass": ["超现实群像油画", "地板在倾斜，乐团没有停下来。"]};
-const series=["snow", "spill", "brass"];
+const premiereCount=11;
+const notes={"snow": ["冷战黑色电影", "她敲了敲玻璃。雪地里，另一座电话亭空无一人。"], "sprout": ["植物延时摄影", "石板下的一棵芽，向一条光缝生长。"], "spill": ["工业建筑摄影", "水坝在暮色中奏起低音。"], "brass": ["超现实群像油画", "地板在倾斜，乐团没有停下来。"]};
+const series=["snow", "sprout", "spill", "brass"];
