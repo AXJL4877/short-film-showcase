@@ -1,20 +1,20 @@
 const $=s=>document.querySelector(s), panel=$('#screen'), v=$('#movie'), tabs=$('#tabs'), grid=$('.grid');
 let queue=films, idx=0, timer, pushed=false;
 const rootURL=location.href.split('#')[0];
-const cats=['全部',...new Set(films.map(f=>f[3]))];
+const cats=['全部','本期新作',...new Set(films.map(f=>f[3]))];
 const fmt=n=>String(n).padStart(2,'0');
 function render(tag){
- queue=films.filter(f=>tag===cats[0]||f[3]===tag);
+ queue=tag===cats[1]?films.slice(0,premiereCount):films.filter(f=>tag===cats[0]||f[3]===tag);
  $('#count').textContent=fmt(queue.length);
  [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',String(tag===b.textContent)));
  grid.replaceChildren(...queue.map(([slug,title,secs,category],i)=>{
-  const b=document.createElement('button');b.className='tile';
+  const b=document.createElement('button');b.className='tile';if(films.slice(0,premiereCount).some(f=>f[0]===slug))b.classList.add('premiere');
   b.innerHTML='<div class="poster"><img loading="lazy" alt="" width="630" height="1120" src="media/'+slug+'.webp"><svg><use href="#play"/></svg><span>00:'+secs+'</span></div><strong>'+title+'</strong><small>'+category+'</small>';
   b.onclick=()=>openFilm(i);return b
  }))
 }
-for(const tag of cats){const b=document.createElement('button');b.textContent=tag;b.onclick=()=>render(tag);tabs.append(b)}
-render(cats[0]);
+for(const tag of cats){const b=document.createElement('button');b.textContent=tag;b.onclick=()=>{render(tag);history.replaceState(null,'',rootURL+(tag===cats[1]?'#new':''))};tabs.append(b)}
+render(location.hash==='#new'?cats[1]:cats[0]);
 function openFilm(i,route=true){
  idx=(i+queue.length)%queue.length;
  const [slug,title,secs,category]=queue[idx];
@@ -40,12 +40,13 @@ function closeFilm(){
 }
 function loadRoute(){
  const slug=location.hash.slice(1);
+ if(slug==='new'&&queue.length!==premiereCount)render(cats[1]);
  if(!films.some(f=>f[0]===slug)){if(panel.open)stop();pushed=false;return}
  if(!queue.some(f=>f[0]===slug))render(cats[0]);
  openFilm(queue.findIndex(f=>f[0]===slug),false)
 }
 window.addEventListener('popstate',loadRoute);
-$('#feature').onclick=$('#art').onclick=()=>{if(!queue.some(f=>f[0]==='punch'))render(cats[0]);openFilm(queue.findIndex(f=>f[0]==='punch'))};
+$('#feature').onclick=$('#art').onclick=()=>{if(!queue.some(f=>f[0]===films[0][0]))render(cats[0]);openFilm(queue.findIndex(f=>f[0]===films[0][0]))};
 $('#playAll').onclick=()=>{$('#auto').checked=true;openFilm(0)};
 $('#prev').onclick=()=>openFilm(idx-1);
 $('#next').onclick=()=>openFilm(idx+1);
@@ -59,7 +60,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')openFilm(idx-1);
 });
 async function send(single){
- const url=single?rootURL+'#'+queue[idx][0]:rootURL;
+ const url=single?rootURL+'#'+queue[idx][0]:rootURL+(location.hash==='#new'?'#new':'');
  const title=single?'《'+queue[idx][1]+'》 · 瞬间放映室':'瞬间放映室 · AI 短片选集';
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){
   try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}
