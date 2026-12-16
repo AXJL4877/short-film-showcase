@@ -30,7 +30,7 @@ function openFilm(i,route=true){
  $('#position').textContent=fmt(idx+1)+'　/　'+fmt(queue.length);
  $('#fallback').hidden=true;
  for(const sel of ['#prev','#next'])$(sel).disabled=queue.length<2;
- v.poster='media/'+slug+'.webp?v='+secs;v.src='media/'+slug+'.mp4?v='+secs;
+ v.poster='media/'+slug+'.webp?v='+secs;v.src=(["baton", "ringside", "edition", "bellows", "swifts"].includes(slug)?'/short-film-motion/media/':'media/')+slug+'.mp4?v='+secs;
  v.play().catch(()=>{})
 }
 function stop(){
