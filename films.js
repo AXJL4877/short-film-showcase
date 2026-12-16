@@ -1,5 +1,13 @@
 const films=[
  [
+  "flight",
+  "飞越 · 先导片",
+  9,
+  "高动态表现",
+  1.7612,
+  "Kling"
+ ],
+ [
   "post",
   "签收",
   21,
@@ -216,6 +224,6 @@ const films=[
   "表情与细节"
  ]
 ];
-const premiereCount=12;
+const premiereCount=13;
 const notes={"post": ["铅笔擦除动画", "画纸上的邮差，要把唯一的颜色送出去。"], "snow": ["冷战黑色电影", "她敲了敲玻璃。雪地里，另一座电话亭空无一人。"], "sprout": ["植物延时摄影", "石板下的一棵芽，向一条光缝生长。"], "spill": ["工业建筑摄影", "水坝在暮色中奏起低音。"], "brass": ["超现实群像油画", "地板在倾斜，乐团没有停下来。"]};
 const series=["post", "snow", "sprout", "spill", "brass"];
