@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>瞬间放映室 · AI 短片选集</title>
+<meta name="theme-color" content="#101112">
+<meta name="description" content="一杯马天尼、一场拳赛、一根生日蜡烛。每个故事，只有十几秒。">
+<meta property="og:title" content="瞬间放映室 · AI 短片选集">
+<meta property="og:description" content="十几秒，一个意想不到的结局。">
+<meta property="og:image" content="https://axjl4877.github.io/short-film-showcase/media/triptych.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23ff6941' d='M4 3v36l34-18z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 2.8v18.4L21 12z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M8 6l4-4 4 4m-4-4v13M6 10H3v11h18V10h-3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<header><a class="brand" href="./"><svg viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 2v28L13 23V9zM16 2v28l23-14z"/></svg>瞬间放映室</a>
+<button class="quiet" id="shareAll"><svg><use href="#share"/></svg>分享片单</button></header>
+<main>
+<section class="hero">
+<div class="lead"><div class="kicker">本期精选 <b></b> 12 秒</div>
+<h1>这一拳有点重</h1>
+<p>一记重拳，拳台变成漫画。<br>下一拳，他会掉进什么世界？</p>
+<button id="feature"><svg><use href="#play"/></svg>播放短片</button>
+</div>
+<button class="banner" id="art" aria-label="播放《这一拳有点重》"><img src="media/triptych.jpg" alt="同一位拳手的真人、铅笔画和油画镜头" fetchpriority="high" width="1620" height="850"></button>
+</section>
+<div class="sectionbar"><h2>短片集 <sup id="count"></sup></h2><button class="quiet" id="playAll"><svg><use href="#play"/></svg>顺序播放</button></div>
+<nav id="tabs" aria-label="按展示方向筛选"></nav>
+<section class="grid" aria-label="短片列表"></section>
+</main>
+<footer><span>瞬间放映室</span><span>HappyWan　·　AI 生成影像</span></footer>
+<dialog id="screen" aria-labelledby="name">
+<div id="theater">
+<div class="tools"><button id="back" aria-label="关闭播放器"><svg><path d="M5 5l14 14M19 5 5 19"/></svg></button><span id="position"></span><button id="send"><svg><use href="#share"/></svg>分享本片</button></div>
+<video id="movie" controls playsinline preload="none"></video>
+<div class="controls"><button id="prev" aria-label="上一条"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><div><h2 id="name"></h2><small id="type"></small></div><button id="next" aria-label="下一条"><svg><use href="#arrow"/></svg></button></div>
+<label><input id="auto" type="checkbox" checked> 自动连播</label>
+<div id="fallback" hidden><input aria-label="分享链接" readonly></div>
+</div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="films.js"></script><script src="site.js"></script>
+</body></html>

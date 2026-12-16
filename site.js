@@ -1,0 +1,78 @@
+const $=s=>document.querySelector(s), panel=$('#screen'), v=$('#movie'), tabs=$('#tabs'), grid=$('.grid');
+let queue=films, idx=0, timer, pushed=false;
+const rootURL=location.href.split('#')[0];
+const cats=['全部',...new Set(films.map(f=>f[3]))];
+const fmt=n=>String(n).padStart(2,'0');
+function render(tag){
+ queue=films.filter(f=>tag===cats[0]||f[3]===tag);
+ $('#count').textContent=fmt(queue.length);
+ [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',String(tag===b.textContent)));
+ grid.replaceChildren(...queue.map(([slug,title,secs,category],i)=>{
+  const b=document.createElement('button');b.className='tile';
+  b.innerHTML='<div class="poster"><img loading="lazy" alt="" width="630" height="1120" src="media/'+slug+'.webp"><svg><use href="#play"/></svg><span>00:'+secs+'</span></div><strong>'+title+'</strong><small>'+category+'</small>';
+  b.onclick=()=>openFilm(i);return b
+ }))
+}
+for(const tag of cats){const b=document.createElement('button');b.textContent=tag;b.onclick=()=>render(tag);tabs.append(b)}
+render(cats[0]);
+function openFilm(i,route=true){
+ idx=(i+queue.length)%queue.length;
+ const [slug,title,secs,category]=queue[idx];
+ if(route){
+  if(!panel.open){history.pushState(null,'','#'+slug);pushed=true}
+  else history.replaceState(null,'','#'+slug)
+ }
+ if(!panel.open)panel.showModal();
+ $('#name').textContent=title;document.title=title+' · 瞬间放映室';
+ $('#type').textContent=category+'　/　'+secs+' 秒';
+ $('#position').textContent=fmt(idx+1)+'　/　'+fmt(queue.length);
+ $('#fallback').hidden=true;
+ for(const sel of ['#prev','#next'])$(sel).disabled=queue.length<2;
+ v.poster='media/'+slug+'.webp';v.src='media/'+slug+'.mp4';
+ v.play().catch(()=>{})
+}
+function stop(){
+ v.pause();v.removeAttribute('src');v.load();panel.close();document.title='瞬间放映室 · AI 短片选集'
+}
+function closeFilm(){
+ stop();
+ if(pushed){pushed=false;history.back()}else history.replaceState(null,'',rootURL)
+}
+function loadRoute(){
+ const slug=location.hash.slice(1);
+ if(!films.some(f=>f[0]===slug)){if(panel.open)stop();pushed=false;return}
+ if(!queue.some(f=>f[0]===slug))render(cats[0]);
+ openFilm(queue.findIndex(f=>f[0]===slug),false)
+}
+window.addEventListener('popstate',loadRoute);
+$('#feature').onclick=$('#art').onclick=()=>{if(!queue.some(f=>f[0]==='punch'))render(cats[0]);openFilm(queue.findIndex(f=>f[0]==='punch'))};
+$('#playAll').onclick=()=>{$('#auto').checked=true;openFilm(0)};
+$('#prev').onclick=()=>openFilm(idx-1);
+$('#next').onclick=()=>openFilm(idx+1);
+$('#back').onclick=closeFilm;
+panel.oncancel=e=>{e.preventDefault();closeFilm()};
+panel.onclick=e=>{if(e.target===panel)closeFilm()};
+v.onended=()=>{if($('#auto').checked&&idx<queue.length-1)openFilm(idx+1)};
+document.addEventListener('keydown',e=>{
+ if(!panel.open||['VIDEO','INPUT'].includes(e.target.tagName))return;
+ if(e.key==='ArrowRight')openFilm(idx+1);
+ if(e.key==='ArrowLeft')openFilm(idx-1);
+});
+async function send(single){
+ const url=single?rootURL+'#'+queue[idx][0]:rootURL;
+ const title=single?'《'+queue[idx][1]+'》 · 瞬间放映室':'瞬间放映室 · AI 短片选集';
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){
+  try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}
+ }
+ try{
+  await navigator.clipboard.writeText(url);
+  const t=$('#toast');(panel.open?$('#theater'):document.body).append(t);
+  t.textContent=single?'本片链接已复制':'片单链接已复制';t.style.opacity=1;clearTimeout(timer);timer=setTimeout(()=>t.style.opacity=0,1800)
+ }catch(e){
+  if(!single){prompt('复制片单链接',url);return}
+  const wrap=$('#fallback');wrap.hidden=false;const input=wrap.firstElementChild;input.value=url;input.select();input.onblur=()=>wrap.hidden=true
+ }
+}
+$('#shareAll').onclick=()=>send(false);
+$('#send').onclick=()=>send(true);
+loadRoute()
