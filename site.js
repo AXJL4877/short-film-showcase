@@ -1,15 +1,15 @@
 const $=s=>document.querySelector(s), panel=$('#screen'), v=$('#movie'), tabs=$('#tabs'), grid=$('.grid');
 let queue=films, idx=0, timer, pushed=false;
 const rootURL=location.href.split('#')[0];
-const cats=['全部','本期新作',...new Set(films.map(f=>f[3]))];
+const cats=['全部','本期新作','横屏','竖屏',...new Set(films.map(f=>f[3]))];
 const fmt=n=>String(n).padStart(2,'0');
 function render(tag){
- queue=tag===cats[1]?films.slice(0,premiereCount):films.filter(f=>tag===cats[0]||f[3]===tag);
+ queue=tag===cats[1]?films.slice(0,premiereCount):films.filter(f=>tag===cats[0]||f[3]===tag||(tag==='横屏'&&f[4]>1)||(tag==='竖屏'&&!(f[4]>1)));
  $('#count').textContent=fmt(queue.length);
  [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',String(tag===b.textContent)));
- grid.replaceChildren(...queue.map(([slug,title,secs,category],i)=>{
-  const b=document.createElement('button');b.className='tile';if(films.slice(0,premiereCount).some(f=>f[0]===slug))b.classList.add('premiere');
-  b.innerHTML='<div class="poster"><img loading="lazy" alt="" width="630" height="1120" src="media/'+slug+'.webp"><svg><use href="#play"/></svg><span>00:'+secs+'</span></div><strong>'+title+'</strong><small>'+category+'</small>';
+ grid.replaceChildren(...queue.map(([slug,title,secs,category,ratio,credit],i)=>{
+  const b=document.createElement('button');b.className='tile';if(ratio>1)b.classList.add('scope');if(films.slice(0,premiereCount).some(f=>f[0]===slug))b.classList.add('premiere');
+  b.innerHTML='<div class="poster"><img loading="lazy" alt="" width="630" height="1120" src="media/'+slug+'.webp"><svg><use href="#play"/></svg><span>'+fmt(Math.floor(secs/60))+':'+fmt(secs%60)+'</span></div><strong>'+title+'</strong><small>'+[category,credit].filter(Boolean).join(' · ')+'</small>';
   b.onclick=()=>openFilm(i);return b
  }))
 }
@@ -18,13 +18,14 @@ render(location.hash==='#new'?cats[1]:cats[0]);
 function openFilm(i,route=true){
  idx=(i+queue.length)%queue.length;
  const [slug,title,secs,category]=queue[idx];
+ const ratio=queue[idx][4]||.5625;$('#theater').style.setProperty('--ar',ratio);$('#theater').classList.toggle('wide',ratio>1);
  if(route){
   if(!panel.open){history.pushState(null,'','#'+slug);pushed=true}
   else history.replaceState(null,'','#'+slug)
  }
  if(!panel.open)panel.showModal();
  $('#name').textContent=title;document.title=title+' · 瞬间放映室';
- $('#type').textContent=category+'　/　'+secs+' 秒';
+ $('#type').textContent=[category,queue[idx][5]].filter(Boolean).join(' · ')+'　/　'+secs+' 秒';
  $('#position').textContent=fmt(idx+1)+'　/　'+fmt(queue.length);
  $('#fallback').hidden=true;
  for(const sel of ['#prev','#next'])$(sel).disabled=queue.length<2;
@@ -46,7 +47,7 @@ function loadRoute(){
  openFilm(queue.findIndex(f=>f[0]===slug),false)
 }
 window.addEventListener('popstate',loadRoute);
-$('#feature').onclick=$('#art').onclick=()=>{if(!queue.some(f=>f[0]===films[0][0]))render(cats[0]);openFilm(queue.findIndex(f=>f[0]===films[0][0]))};
+$('#feature').onclick=$('#art').onclick=()=>{if(!queue.some(f=>f[0]==='lamp'))render(cats[0]);openFilm(queue.findIndex(f=>f[0]==='lamp'))};
 $('#playAll').onclick=()=>{$('#auto').checked=true;openFilm(0)};
 $('#prev').onclick=()=>openFilm(idx-1);
 $('#next').onclick=()=>openFilm(idx+1);
