@@ -1,5 +1,13 @@
 const films=[
  [
+  "v82d6ce83",
+  "球眼·底线",
+  20,
+  "精准运镜",
+  1.7667,
+  "Kling"
+ ],
+ [
   "vd509fa8e",
   "1080p",
   15,
@@ -262,7 +270,7 @@ const films=[
   "角色一致性"
  ]
 ];
-const premiereCount=29;
+const premiereCount=30;
 const motion=["hundred", "dogear", "grasscourt", "moonrelay", "driftframe", "floorprix", "pagechase", "oncue", "cartfit", "goingonce", "compas", "bellows", "raftbreakfast", "earlycue", "rollingtip"];
 const notes={"salt": ["银盐赛车纪实", "雨墙追上一辆车，先吞掉了它的倒影。"], "tango": ["热成像舞蹈", "两人松了手，舞池还记得他们的体温。"], "hundred": ["运动相机 · 百米短跑", "枪声一响，身边的几条跑道一起晃动起来。"], "dogear": ["材质变换 · 纸上冒险", "他刚走进毛线那一栏，猫爪就按住了身后的线头。"], "grasscourt": ["超广角 · 贴球跟拍", "一记发球飞向对场，谁的饮料要遭殃？"], "moonrelay": ["手绘动画 · 运河夜市", "月亮掉进了夜市，第一只看见它的是一只长着车轮眼睛的蜗牛。"], "driftframe": ["写实科幻 · 失重舱室", "舱体一震，手里那张合照正飘向回风口。"], "floorprix": ["玩具车视角 · 家庭冒险", "从餐桌到沙发底下，红色小车要穿过一片椅子腿组成的森林。"], "pagechase": ["时尚奇幻 · 翻页转场", "风吹走了模特的红帽子，读者翻一页，她就追到另一个季节。"], "oncue": ["写实 · 多机位街拍", "从街角到后视镜，谁能拍到他没看镜头的那一瞬？"], "cartfit": ["写实 · 局部换装", "朋友到了楼下，她刚从手机里拎出一件红夹克。"], "goingonce": ["超现实拍卖会", "他要拍卖一场风暴。"], "compas": ["手绘弗拉门戈", "她背对黑牛，敲了两下鞋跟。"], "bellows": ["铜版幻想", "一座教堂，等一枚琴键落下。"], "raftbreakfast": ["写实 · 动作物理", "两人忙着稳住海上的早餐，一只海鸥等着开饭。"], "earlycue": ["手绘 · 表情喜剧", "指挥把气憋到最后一拍，头顶却先失了控。"], "rollingtip": ["手绘 · 贴桌跟拍", "硬币沿着吧台滚出去，侍者在一排高脚杯间追得上气不接下气。"]};
 const series=["salt", "tango"];
